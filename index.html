@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Landing Page</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+    background:transparent;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+/* HOVER EFFECT */
+nav ul li a:hover{
+    color:#ffd166;
+    transform:scale(1.1);
+}
+
+/* STYLE AFTER SCROLL */
+header.scrolled{
+    background:#1f3c88;
+    box-shadow:0 3px 10px rgba(0,0,0,0.3);
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    background:linear-gradient(to right,#2a0845,#6441a5);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    padding-top:70px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:20px;
+}
+
+/* OTHER SECTIONS */
+.section{
+    height:100vh;
+    background:#f4f4f4;
+    padding-top:100px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+nav ul{
+    flex-direction:column;
+    position:absolute;
+    right:0;
+    top:60px;
+    background:#1f3c88;
+    width:200px;
+    padding:20px;
+    display:none;
+}
+
+nav ul.show{
+    display:flex;
+}
+
+.menu-btn{
+    display:block;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+}
+}
+
+.menu-btn{
+    display:none;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header id="navbar">
+    <div class="logo">MySite</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav>
+        <ul id="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<section class="hero">
+    <h1>Responsive Landing Page</h1>
+    <p>Scroll down to see navbar color change</p>
+</section>
+
+<section id="about" class="section">
+    <h2>About Section</h2>
+</section>
+
+<section id="services" class="section">
+    <h2>Services Section</h2>
+</section>
+
+<section id="contact" class="section">
+    <h2>Contact Section</h2>
+</section>
+
+
+<script>
+
+/* CHANGE NAVBAR ON SCROLL */
+window.addEventListener("scroll", function(){
+    let navbar = document.getElementById("navbar");
+    if(window.scrollY > 50){
+        navbar.classList.add("scrolled");
+    }else{
+        navbar.classList.remove("scrolled");
+    }
+});
+
+/* MOBILE MENU */
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("show");
+}
+
+</script>
+
+</body>
+</html>
